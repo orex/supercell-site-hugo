@@ -1,24 +1,33 @@
-// site variables
 {{ with site.Params.variables }}
-$primary-color: {{.primary_color}};
+// Color variables
+$color-primary: {{.color_primary}};
 $text-color: {{.text_color}};
-$text-color-dark: {{.text_color_dark}};
-$text-color-light: {{.text_color_light}};
-$body-color: {{.body_color}};
+$text-dark: {{.text_dark}};
+$text-light: {{.text_light}};
+$body-bg: {{.body_color}};
 $border-color: {{.border_color}};
 $black: {{.black}};
 $white: {{.white}};
 $light: {{.light}};
 
-$font-primary: '{{ replaceRE ":wght@[0-9;]+" "" .primary_font }}', {{.primary_font_type}};
-$font-secondary: '{{ replaceRE ":wght@[0-9;]+" "" .secondary_font }}', {{.secondary_font_type}};
-$icon-font: '{{.icon_font}}';
+// Font Variables
+$font-size: {{.font_size}};
+$font-primary: '{{ replaceRE ":wght@[0-9;]+" "" .font_primary }}', {{.font_primary_type}};
+$font-secondary: '{{ replaceRE ":wght@[0-9;]+" "" .font_secondary }}', {{.font_secondary_type}};
+$icon-font: '{{.font_icon}}';
 {{ end }}
 
+{{$layout := site.Params.page_layout | default "layout-1"  }}
+
+@import 'templates/bootstrap';
 @import 'mixins';
 @import 'typography';
 @import 'buttons';
 @import 'common';
-@import 'fancylists';
-@import 'templates/navigation.scss';
-@import 'templates/main.scss';
+@import '{{$layout}}/navigation.scss';
+@import '{{$layout}}/main.scss';
+@import 'templates/search-modal';
+@import 'gallery';
+@import 'tabs';
+@import 'notice';
+@import 'collapse';

@@ -1,45 +1,56 @@
-
-
-<!-- search index -->
-<script type="text/javascript">
-  var indexURL = {{ "index.json" | absLangURL }};
-  {{ if hugo.IsMultilingual }}
-  var baseurl = "{{.Site.BaseURL}}{{.Site.LanguagePrefix}}";
-  {{ else }}
-  var baseurl = "{{.Site.BaseURL}}";
-  {{ end }}
-</script>
-
-
-<!-- font family -->
-<script src="https://cdn.jsdelivr.net/gh/theprojectsomething/webfontloader@feature/google-fonts-v2/webfontloader.js"></script>
-{{$pf:= site.Params.variables.primary_font}}
-{{$sf:= site.Params.variables.secondary_font}}
-<script>
-  WebFont.load({
-    google: {
-      api: 'https://fonts.googleapis.com/css2',
-      families: ['{{$pf}}{{if not $sf}}&display=swap{{end}}'{{with $sf}},'{{.}}&display=swap'{{end}}],
-      version: 2
-    },
-    active: function() {
-      sessionStorage.fontsLoaded = true
-    }
-  });
-</script>
+<!-- Bootstrap scripts -->
+{{ $bootstrap := resources.Get "js/bootstrap.js" }}
+{{ $params := dict }}
+{{ $sourceMap := cond hugo.IsProduction "" "inline" }}
+{{ $opts := dict "sourceMap" $sourceMap "target" "es2018" "params" $params }}
+{{ $bootstrap = $bootstrap | js.Build $opts }}
+{{ if hugo.IsProduction }}
+  {{ $bootstrap = $bootstrap | fingerprint "sha512" }}
+{{ end }}
+<script crossorigin="anonymous" defer {{ if hugo.IsProduction }}integrity="{{ $bootstrap.Data.Integrity }}"{{end}} type="application/javascript">{{$bootstrap.Content | safeJS}}</script>
 
 <!-- JS Plugins + Main script -->
 {{ $scripts := slice }}
-{{ range site.Params.plugins.js}}
-{{ if findRE "^http" .link }}
-<script src="{{ .link | absURL }}" type="application/javascript" {{.attributes | safeHTMLAttr}}></script>
-{{ else }}
-{{ $scripts = $scripts | append (resources.Get .link) }}
+{{ range site.Params.plugins.js }}
+  {{ if findRE "^http" .link }}
+    <script
+      src="{{ .link | relURL }}"
+      type="application/javascript"
+      {{ .attributes | safeHTMLAttr }}></script>
+  {{ else }}
+    {{ $scripts = $scripts | append (resources.Get .link) }}
+  {{ end }}
 {{ end }}
+
+<!-- main script -->
+{{ $scripts = $scripts | append (resources.Get "js/script.js") }}
+{{ $scripts = $scripts | resources.Concat "js/scripts.js" }}
+{{ if hugo.IsProduction }}
+  {{ $scripts = $scripts | fingerprint "sha512" }}
 {{ end }}
-{{ $scripts := $scripts | append (resources.Get "js/script.js" | minify) }}
-{{ $scripts := $scripts | resources.Concat "/js/scripts.js" | minify | fingerprint "sha512" }}
-<script src={{$scripts.RelPermalink}} crossorigin="anonymous" data-turbolinks-suppress-warning integrity="{{ $scripts.Data.Integrity }}" type="application/javascript"></script>
+<script crossorigin="anonymous" defer {{ if hugo.IsProduction }}integrity="{{ $scripts.Data.Integrity }}"{{end}} type="application/javascript">{{$scripts.Content | safeJS}}</script>
+
+<!-- font family -->
+{{ $pf:= site.Params.variables.font_primary }}
+{{ $sf:= site.Params.variables.font_secondary }}
+<script type="application/javascript">
+  WebFont.load({
+    google: {
+      api: 'https://fonts.googleapis.com/css2',
+      families: ['{{$pf | default `Lato:wght@400`}}{{if not $sf}}&display=swap{{end}}'{{with $sf}},'{{. | default `Lato:wght@400`}}&display=swap'{{end}}],
+      version: 2
+    },
+    active: () => {sessionStorage.fontsLoaded = true}
+  });
+</script>
+
+<!-- progressive web app -->
+{{ partialCached "pwa.html" . }}
+
 
 <!-- cookie consent -->
 {{ partialCached "cookie-consent.html" . }}
+
+
+<!-- google adsense -->
+{{ partialCached "adsense-script.html" . }}

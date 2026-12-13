@@ -1,0 +1,32 @@
+{{ partial "components/hero" . }}
+<!-- topics -->
+<section class="section pb-0">
+  <div class="container">
+    <h2 class="section-title">{{ i18n "topics" }}</h2>
+    <div class="row">
+      {{ range (where site.Pages "Type" "docs") }}
+      <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="card h-100">
+          <div class="card-body py-5">
+            <div class="card-icon mb-4">
+              <i class="{{ .Params.Icon }}"></i>
+            </div>
+            <h3 class="card-title h4">{{ .Title }}</h3>
+            <p class="card-text">{{ .Params.Description }}</p>
+            <a href="{{ .Permalink }}" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<!-- /topics -->
+
+<!-- faq -->
+{{ partial "components/faq-section"  }}
+<!-- /faq -->
+
+<!-- call to action -->
+{{ partial "components/call-to-action"  }}
+<!-- /call to action -->

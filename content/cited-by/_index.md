@@ -6,30 +6,30 @@ draft: false
 weight: 80
 card:
   order: 7
-  description: 'List of publications that use/cite the program. <span class="text-center __dimensions_badge_embed__" data-doi="10.1186/s13321-016-0129-3" data-style="small_rectangle"></span>'
+  description: 'List of publications that use or cite the program. <span class="text-center __dimensions_badge_embed__" data-doi="10.1186/s13321-016-0129-3" data-style="small_rectangle"></span>'
   btncaption: "See papers"
   btnicon: "far fa-file-alt"
   highlighted: false
 ---
 
 
-#### Please cite the following paper, if you use supercell program:
+#### If you use the supercell program, please cite the following paper:
 Okhotnikov, K., Charpentier, T., & Cadars, S. (2016). Supercell program: a combinatorial structure-generation approach for the local-level modeling of atomic substitutions and partial occupancies in crystals. Journal of Cheminformatics, 8(1), 17. [View article](https://doi.org/10.1186/s13321-016-0129-3)
-       
-### Papers which use/cite supercell program.
-The list below is not updated regularly. Please use scientific DB sites, if you would like to find recent citations:
-* Open access 
-  - [Google scholar](https://scholar.google.com/scholar?cites=7732486487366137680)
+
+### Papers that use or cite the supercell program
+The list below is not updated regularly. To find recent citations, please use scientific databases:
+* Open access
+  - [Google Scholar](https://scholar.google.com/scholar?cites=7732486487366137680)
   - [Crossref](https://citations.springernature.com/item?doi=10.1186/s13321-016-0129-3)
   - [Dimensions](https://app.dimensions.ai/details/publication/pub.1015440188)
 * Commercial:
   - [Web of Science](https://www.webofscience.com/wos/woscc/full-record/WOS:000373321700001)
   - [Scopus](https://www.scopus.com/record/display.uri?eid=2-s2.0-84991817989&origin=inward&txGid=8dcb4d8be7a9d692bd805e5550e8ef32)
 
-If you would like to include your paper here, please [contact me](/contact). It will be awesome, if you can supply raw data to use it as supercell examples.
+If you would like to include your paper here, please [contact me](contact). It would be awesome if you could also supply raw data to use as supercell examples.
 
 #### 2017 and earlier
-* Salager, E., Sarou-Kanian, V., Sathiya, M., Tang, M., Leriche, J.-B., Melin, P., … Tarascon, J.-M. (2014). Solid-State NMR of the Family of Positive Electrode Materials Li<sub>2</sub>Ru<sub>1-y</sub>Sn<sub>y</sub>O<sub>3</sub></span> for Lithium-Ion Batteries. Chemistry of Materials, 26(24), 7009–7019. [View article](https://doi.org/10.1021/cm503280s)
+* Salager, E., Sarou-Kanian, V., Sathiya, M., Tang, M., Leriche, J.-B., Melin, P., … Tarascon, J.-M. (2014). Solid-State NMR of the Family of Positive Electrode Materials Li<sub>2</sub>Ru<sub>1-y</sub>Sn<sub>y</sub>O<sub>3</sub> for Lithium-Ion Batteries. Chemistry of Materials, 26(24), 7009–7019. [View article](https://doi.org/10.1021/cm503280s)
 * Okhotnikov, K. (2016). Comment on “Symmetry and random sampling of symmetry independent configurations for the simulation of disordered solids”, [View article](https://arxiv.org/abs/1606.08062)
 * Fischer, M., & Angel, R. J. (2017). Accurate structures and energetics of neutral-framework zeotypes from dispersion-corrected DFT calculations. The Journal of Chemical Physics, 146(17), 174111. [View article](https://doi.org/10.1063/1.4981528)
 * Cadars, S., Ahn, N. H., Okhotnikov, K., Shin, J., Vicente, A., Hong, S. B., & Fernandez, C. (2017). Modeling short-range substitution order and disorder in crystals: Application to the Ga/Si distribution in a natrolite zeolite. Solid State Nuclear Magnetic Resonance, 84, 182–195. [View article](https://doi.org/10.1016/j.ssnmr.2017.04.001), [Check example](https://github.com/orex/supercell/tree/master/data/examples/Rb-PST-1)
@@ -73,18 +73,18 @@ If you would like to include your paper here, please [contact me](/contact). It 
 * Mansouri Tehrani, A., Oliynyk, A. O., Rizvi, Z., Lotfi, S., Parry, M., Sparks, T. D., & Brgoch, J. (2019). Atomic substitution to balance hardness ductility and sustainability in molybdenum tungsten borocabide. Chemistry of Materials, 31(18), 7696–7703. [View article](https://doi.org/10.1021/acs.chemmater.9b02596)
 * Finley, E., Gaultois, M. W., & Brgoch, J. (2019). Unlocking the key to persistent luminescence with X-ray absorption spectroscopy: A local structure investigation of Cr-substituted spinel-type phosphors. Physical Chemistry Chemical Physics, 21(35), 19349–19358. [View article](https://doi.org/10.1039/C9CP02655J)
 * Edalati, K., Fujita, I., Takechi, S., Nakashima, Y., Kumano, K., Razavi-Khosroshahi, H., … Horita, Z. (2019). Photocatalytic activity of aluminum oxide by oxygen vacancy generation using high-pressure torsion straining. Scripta Materialia, 173, 120–124. [View article](https://doi.org/10.1016/j.scriptamat.2019.08.011)
-* Qiu, W., Li, Z., Chen, K., Li, C., Liu, J., & Zhang, W. (2019). Stabilizing Low-coordinated O-ions to Operate Cationic and Anionic Redox Chemistry of Li-ion Battery Materials. ACS Applied Materials & Interfaces, 11(41), 37768–37778. [View article](https://doi.org/10.1021/acsami.9b13463)            
+* Qiu, W., Li, Z., Chen, K., Li, C., Liu, J., & Zhang, W. (2019). Stabilizing Low-coordinated O-ions to Operate Cationic and Anionic Redox Chemistry of Li-ion Battery Materials. ACS Applied Materials & Interfaces, 11(41), 37768–37778. [View article](https://doi.org/10.1021/acsami.9b13463)
 * Saleev, V., & Shipilova, A. (2019). Ab initio study of optical and bulk properties of cesium lead halide perovskite solid solutions. Modern Physics Letters B, 33(31), 1950386. [View article](https://doi.org/10.1142/S021798491950386X)
 * Papi, H., Favre, V. Y., Ahmadvand, H., Alaei, M., Khondabi, M., Sheptyakov, D., … Rønnow, H. M. (2019). Magnetic and structural properties of Ni-substituted magnetoelectric <math> <msub> <mi mathvariant="normal">Co</mi> <mn>4</mn> </msub> <msub> <mi mathvariant="normal">Nb</mi> <mn>2</mn> </msub> <msub> <mi mathvariant="normal">O</mi> <mn>9</mn> </msub> </math> Physical Review B, 100(13), 134408. [View article](https://doi.org/10.1103/physrevb.100.134408)
 * Gautam, A., Sadowski, M., Prinz, N., Eickhoff, H., Minafra, N., Ghidiu, M., … Zeier, W. G. (2019). Rapid Crystallization and Kinetic Freezing of Site-Disorder in the Lithium Superionic Argyrodite Li<sub>6</sub>PS<sub>5</sub>Br. Chemistry of Materials, 31(24), 10178–10185. [View article](https://doi.org/10.1021/acs.chemmater.9b03852) [View preprint](https://doi.org/10.26434/chemrxiv.9794588)
 * Mao, M., Luo, C., Pollard, T. P., Hou, S., Gao, T., Fan, X., … Wang, C. (2019). A Pyrazine-Based Polymer for Fast-Charge Batteries. Angewandte Chemie International Edition, 58(49), 17820–17826. [View article](https://doi.org/10.1002/anie.201910916)
 * Eremin, R. A., Zolotarev, P. N., Golov, A. A., Nekrasova, N. A., & Leisegang, T. (2019). Ionic Transport in Doped Solid Electrolytes by Means of DFT Modeling and ML Approaches: A Case Study of Ti-Doped KFeO<sub>2</sub>. The Journal of Physical Chemistry C, 123(49), 29533–29542. [View article](https://doi.org/10.1021/acs.jpcc.9b07535)
 * Alfaruqi, M. H., Islam, S., Lee, J., Jo, J., Mathew, V., & Kim, J. (2019). First principles calculations study of α-MnO<sub>2</sub> as a potential cathode for Al-ion battery application. Journal of Materials Chemistry A, 7(47), 26966–26974. [View article](https://doi.org/10.1039/C9TA09321D)
-* Arjmandi, H. R., & Grieshammer, S. (2019). Defect formation and migration in Nasicon Li<sub>1+x</sub>Al<sub>x</sub>Ti<sub>2−x</sub>(PO<sub>4</sub>)<sub>3</sub>. Physical Chemistry Chemical Physics, 21(43), 24232–24238. [View article](https://doi.org/10.1039/C9CP04792A)            
+* Arjmandi, H. R., & Grieshammer, S. (2019). Defect formation and migration in Nasicon Li<sub>1+x</sub>Al<sub>x</sub>Ti<sub>2−x</sub>(PO<sub>4</sub>)<sub>3</sub>. Physical Chemistry Chemical Physics, 21(43), 24232–24238. [View article](https://doi.org/10.1039/C9CP04792A)
 
 #### 2020
 * Romaka, V. V., Rogl, G., Grytsiv, A., & Rogl, P. (2020). Determination of structural disorder in Heusler-type phases. Computational Materials Science, 172(July 2019), 109307. [View article](https://doi.org/10.1016/j.commatsci.2019.109307)
-* Hamaguchi, M., Momida, H., & Oguchi, T. (2020). Significant role of oxygen redox reaction with O<sub>2</sub>-release in Li-excess cation-disordered rock-salt cathodes Li<sub>2+2x</sub>Mn<sub>1−x</sub>Ti<sub>1−x</sub>O<sub>4</sub>: First-principles calculations. Electrochimica Acta, 330, 135286. [View article](https://doi.org/10.1016/j.electacta.2019.135286)          
+* Hamaguchi, M., Momida, H., & Oguchi, T. (2020). Significant role of oxygen redox reaction with O<sub>2</sub>-release in Li-excess cation-disordered rock-salt cathodes Li<sub>2+2x</sub>Mn<sub>1−x</sub>Ti<sub>1−x</sub>O<sub>4</sub>: First-principles calculations. Electrochimica Acta, 330, 135286. [View article](https://doi.org/10.1016/j.electacta.2019.135286)
 * Solokha, P., Eremin, R. A., Leisegang, T., Proserpio, D. M., Akhmetshina, T., Gurskaya, A., … De Negri, S. (2020). New Quasicrystal Approximant in the Sc–Pd System: From Topological Data Mining to the Bench. Chemistry of Materials, 32(3), 1064–1079. [View article](https://doi.org/10.1021/acs.chemmater.9b03767)
 * Zhang, Z., Tehrani, A. M., & Brgoch, J. (2020). Tailoring the Mechanical Properties of Earth-Abundant Transition Metal Borides via Bonding Optimization. The Journal of Physical Chemistry C, 124(8), 4430–4437. [View article](https://doi.org/10.1021/acs.jpcc.9b11240)
 * Yamanaka, K., Raebiger, H., Mukai, K., & Shudo, K. (2020). Modulation of the optical absorption edge of ε- and κ- Ga<sub>2</sub>O<sub>3</sub> due to Co impurities caused by band structure changes: Work function measurements and first-principle calculations. Journal of Applied Physics, 127(6), 065701. [View article](https://doi.org/10.1063/1.5134521)
@@ -121,8 +121,8 @@ If you would like to include your paper here, please [contact me](/contact). It 
 * Cooley, K. A., Keilbart, N., Champlain, J. G., Ruppalt, L. B., Walter, T. N., Dabo, I., & Mohney, S. E. (2020). First-principles study and experimental characterization of metal incorporation in germanium telluride. Journal of Applied Physics, 128(22), 225306. [View article](https://doi.org/10.1063/5.0029205)
 
 #### 2021
-* Gautam, A., Sadowski, M., Ghidiu, M., Minafra, N., Senyshyn, A., Albe, K., & Zeier, W. G. (2021). Engineering the Site‐Disorder and Lithium Distribution in the Lithium Superionic Argyrodite Li<sub>6</sub>PS<sub>5</sub>Br.  Advanced Energy Materials, 11(5), 2003369. [View article](https://doi.org/10.1002/aenm.202003369) 
-* Hadouchi, M., Yaqoob, N., Kaghazchi, P., Tang, M., Liu, J., Sang, P., … Ma, J. (2021). Fast sodium intercalation in Na<sub>3.41</sub>£<sub>0.59</sub>FeV(PO<sub>4</sub>)<sub>3</sub>: A novel sodium-deficient NASICON cathode for sodium-ion batteries. Energy Storage Materials, 35, 192–202. [View article](https://doi.org/10.1016/j.ensm.2020.11.010)          
+* Gautam, A., Sadowski, M., Ghidiu, M., Minafra, N., Senyshyn, A., Albe, K., & Zeier, W. G. (2021). Engineering the Site‐Disorder and Lithium Distribution in the Lithium Superionic Argyrodite Li<sub>6</sub>PS<sub>5</sub>Br.  Advanced Energy Materials, 11(5), 2003369. [View article](https://doi.org/10.1002/aenm.202003369)
+* Hadouchi, M., Yaqoob, N., Kaghazchi, P., Tang, M., Liu, J., Sang, P., … Ma, J. (2021). Fast sodium intercalation in Na<sub>3.41</sub>£<sub>0.59</sub>FeV(PO<sub>4</sub>)<sub>3</sub>: A novel sodium-deficient NASICON cathode for sodium-ion batteries. Energy Storage Materials, 35, 192–202. [View article](https://doi.org/10.1016/j.ensm.2020.11.010)
 * Wang, T., Mei, J., Liu, J., & Liao, T. (2021). Maximizing ionic transport of Li<sub>1+x</sub>Al<sub>x</sub>Ti<sub>2-x</sub>P<sub>3</sub>O<sub>12</sub> electrolytes for all-solid-state lithium-ion storage: A theoretical study. Journal of Materials Science & Technology, 73, 45–51. [View article](https://doi.org/10.1016/j.jmst.2020.09.027)
 * Romaka, V. V., Romaka, L., Horyn, A., & Stadnyk, Y. (2021). Experimental and theoretical investigation of the Y–Ni–Sb and Tm–Ni–Sb systems. Journal of Alloys and Compounds, 855, 157334. [View article](https://doi.org/10.1016/j.jallcom.2020.157334)
 * Gierlotka, W., Dębski, A., Terlicka, S., Gąsior, W., Pęska, M., Polański, M., & Lin, I.-T. (2021). Insight into Phase Stability in the Mg-Pt System. The Ab Initio Calculations. Journal of Phase Equilibria and Diffusion, 42(1), 102–106. [View article](https://doi.org/10.1007/s11669-020-00857-7)

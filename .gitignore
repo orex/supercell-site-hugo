@@ -1,3 +1,5 @@
 resources/_gen/
 public/
 programs/
+.hugo_build.lock
+assets/jsconfig.json

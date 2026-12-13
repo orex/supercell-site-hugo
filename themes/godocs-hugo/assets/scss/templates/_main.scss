@@ -1,36 +1,47 @@
 .search-wrapper {
   position: relative;
+  cursor: text;
+
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 15px;
+  }
 
   .form-control {
-    height: 46px;
-    border: 0;
-    outline: 0;
+    height: 54px;
+    border: 1px solid $border-color;
+    padding-left: 40px !important;
+    border-radius: 5px;
+    width: 320px;
     @extend .shadow;
 
+    @include mobile {
+      width: 250px;
+    }
+
+    &-sm {
+      height: 45px;
+      width: 220px;
+    }
+
     &::placeholder {
-      color: $text-color-light;
+      color: $text-light;
       font-size: 15px;
-    }
-
-    &-lg {
-      height: 70px;
-    }
-
-    &.active.focus-visible {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
     }
   }
 
-  button {
+  .search-button {
+    border: 1px solid $border-color;
+    color: $text-light;
+    background-color: transparent;
     position: absolute;
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-
-    i {
-      color: $primary-color;
-    }
+    border-radius: 4px;
+    cursor: text;
   }
 }
 
@@ -40,7 +51,7 @@
   @extend .rounded;
   transition: .2s ease;
   border: 0;
-  
+
   &-lg {
     .card-body {
       padding: 35px;
@@ -48,7 +59,7 @@
   }
 
   &-icon {
-    background: $primary-color;
+    background: $color-primary;
     color: $white;
     padding: 10px 0;
     width: 53px;
@@ -64,17 +75,11 @@
 
   &-title {
     font-weight: 700;
-    margin-bottom: 25px;
   }
 
   &-body {
     padding: 25px;
   }
-  
-  &-footer {
-    background-color: $white;
-    border-top: 0px;
-  }    
 
   &:hover {
     box-shadow: 0px 15px 60px rgba(62, 62, 62, 0.2) !important;
@@ -91,8 +96,12 @@
     line-height: 42px;
     text-align: center;
     color: $white;
-    background: $primary-color;
+    background: $color-primary;
     border-radius: 6px;
+
+    &:hover {
+      background: darken($color: $color-primary, $amount: 10) !important;
+    }
   }
 }
 
@@ -102,12 +111,12 @@
   a {
     display: block;
     padding: 10px;
-    font-weight: 500;
     color: $text-color;
     transition: .2s ease;
+    font-weight: 500;
 
     &:hover {
-      color: $primary-color;
+      color: $color-primary;
     }
   }
 }
@@ -124,7 +133,7 @@
   &>li {
     a {
       padding: 20px 0;
-      color: $text-color-dark;
+      color: $text-dark;
       display: block;
       font-size: 18px;
       font-weight: 500;
@@ -143,7 +152,7 @@
 
   .parent {
     &>a {
-      color: $primary-color !important;
+      color: $color-primary !important;
       position: relative;
       margin-left: 10px;
 
@@ -154,7 +163,7 @@
         top: 25%;
         height: 50%;
         width: 1px;
-        background: $primary-color;
+        background: $color-primary;
       }
     }
 
@@ -166,7 +175,7 @@
         padding: 5px 0;
         font-size: 14px;
         font-weight: 400;
-        color: $text-color-dark;
+        color: $text-dark;
       }
 
       li.active>a {
@@ -201,7 +210,7 @@
       display: inline-block;
       padding: 7px 0;
       font-size: 20px;
-      color: $text-color-dark;
+      color: $text-dark;
     }
   }
 }
@@ -211,64 +220,23 @@
   justify-content: space-between;
 
   a {
-    color: $primary-color;
-    font-size: 18px;
+    color: $color-primary;
+    font-size: 16px;
     font-weight: 500;
   }
 
-  svg {
-    height: 28px;
+  i {
+    line-height: 1.7;
     font-size: 15px;
   }
 }
 
-// code-tab
-.code-tabs {
-  border: 1px solid $border-color;
-  overflow: hidden;
-  margin-bottom: 20px;
-
-  .nav-tabs {
-    margin-bottom: 0;
-
-    .nav-item {
-      padding-left: 0;
-      border-right: 1px solid $border-color;
-
-      .nav-link {
-        text-decoration: none;
-        font-weight: 500;
-        border: 0;
-      }
-
-      &::before {
-        display: none;
-      }
-
-      &.active {
-        background: $primary-color;
-
-        .nav-link {
-          color: $white;
-        }
-      }
-    }
-  }
-
-  .tab-content {
-    padding: 20px 15px;
-  }
-}
-
-
-
 // copy to clipboard
-
-pre {
+.highlight {
   position: relative;
 
   .copy-to-clipboard {
-    background: $primary-color;
+    background: $color-primary;
     color: $white;
     cursor: pointer;
     padding: 4px 5px;
@@ -286,7 +254,6 @@ pre {
   display: none;
 }
 
-
 // autocomplete
 .autocomplete-suggestions {
   border: 0;
@@ -296,11 +263,13 @@ pre {
 
   &::-webkit-scrollbar {
     width: 5px;
+
     &-track {
-      background: $light; 
+      background: $light;
     }
+
     &-thumb {
-      background: $border-color; 
+      background: $border-color;
     }
   }
 
@@ -310,19 +279,18 @@ pre {
     font-weight: 500;
 
     &.selected {
-      background: $primary-color;
+      background: $color-primary;
     }
   }
 }
 
-
 .search-item {
   a {
-    color: $text-color-dark;
+    color: $text-dark;
     display: block;
 
     &:hover {
-      color: $primary-color;
+      color: $color-primary;
     }
   }
 
@@ -331,8 +299,6 @@ pre {
   }
 }
 
-
-
 .form-group {
   label {
     font-size: 15px;
@@ -340,32 +306,50 @@ pre {
   }
 
   .form-control {
+    font-size: 16px;
     height: 40px;
     background: transparent;
     border: 0;
     border-bottom: 1px solid $border-color;
     border-radius: 0;
     padding: 10px 0;
+    color: $text-dark;
 
     &::placeholder {
-      font-size: 13px;
-      color: $text-color-light;
+      font-size: 16px;
+      color: $text-light;
     }
 
     &:focus {
       outline: 0;
-      border-color: $primary-color;
+      border-color: $color-primary;
       box-shadow: none;
     }
   }
 
-  .custom-select {
-    font-size: 13px;
-    color: $text-color-light;
+  .form-select {
+    font-size: 16px;
+    color: rgba($text-dark, .8);
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='rgba(34,34,34,.5)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-position: right center;
+
+    &:focus {
+      outline: 0;
+      border-color: $color-primary;
+      box-shadow: none;
+    }
+
+    option:checked {
+      font-size: 36px !important;
+    }
   }
 
   textarea.form-control {
     height: 100px;
+    resize: none;
   }
 }
 
@@ -374,6 +358,9 @@ pre {
   font-weight: 500;
   font-size: 15px;
   padding: 5px 10px;
+  border-radius: 4px;
+  display: block;
+  width: fit-content;
 
   &.added {
     background: #3778FF;
@@ -411,38 +398,23 @@ pre {
   }
 }
 
-
-.collapse-wrapper {
-  padding: 5px 15px;
-
-  .collapse-head {
-    text-decoration: none;
-    color: $text-color;
-    font-size: 18px;
-    font-weight: 500;
-    align-items: center;
-  }
-}
-
 :not(.highlight) pre {
   background: $light;
 }
 
 // content style
 .content {
-
-  *{
-    word-break: break-word;
-    overflow-wrap: break-word;
+  span[style="color:#585b70;font-style:italic"] {
+    color: #7f818c !important;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 500;
+  &>img {
+    border-radius: 5px;
+  }
+
+  * {
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   strong {
@@ -451,7 +423,7 @@ pre {
 
   a {
     text-decoration: underline;
-    color: $primary-color;
+    color: $color-primary;
   }
 
   ol,
@@ -477,7 +449,7 @@ pre {
         height: 8px;
         width: 8px;
         border-radius: 50%;
-        background: $primary-color;
+        background: $color-primary;
         left: 3px;
         top: 8px;
       }
@@ -485,13 +457,15 @@ pre {
 
   }
 
-
-
   table {
     width: 100%;
     max-width: 100%;
     margin-bottom: 1rem;
     border: 1px solid #EEEEEE;
+    border-radius: 5px;
+    border-spacing: 0;
+    border-collapse: separate;
+    overflow: hidden;
   }
 
   table td,
@@ -523,95 +497,63 @@ pre {
     margin-bottom: 0;
   }
 
-  .notices {
-    margin: 2rem 0;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .notices p {
-    padding: 10px;
-    margin-bottom: 0;
-  }
-
-  .notices.note p {
-    border-top: 30px solid #6ab0de;
-    background: #e7f2fa;
-  }
-
-  .notices.note p::after {
-    content: 'Note';
-    position: absolute;
-    top: 2px;
-    color: #fff;
-    left: 2rem;
-  }
-
-
-  .notices.tip p {
-    border-top: 30px solid #78C578;
-    background: #E6F9E6;
-  }
-
-  .notices.tip p::after {
-    content: 'Tip';
-    position: absolute;
-    top: 2px;
-    color: #fff;
-    left: 2rem;
-  }
-
-  .notices.info p {
-    border-top: 30px solid #F0B37E;
-    background: #FFF2DB;
-  }
-
-  .notices.info p::after {
-    content: 'Info';
-    position: absolute;
-    top: 2px;
-    color: #fff;
-    left: 2rem;
-  }
-
-
-  .notices.warning p {
-    border-top: 30px solid #E06F6C;
-    background: #FAE2E2;
-  }
-
-  .notices.warning p::after {
-    content: 'Warning';
-    position: absolute;
-    top: 2px;
-    color: #fff;
-    left: 2rem;
-  }
-
-
   blockquote {
     font-size: 20px !important;
-    color: $text-color-dark;
-    padding: 20px 40px;
-    border-left: 2px solid $primary-color;
+    color: $text-dark;
+    padding: 20px 30px;
+    border-left: 2px solid $color-primary;
     margin: 40px 0;
     font-weight: bold;
     background: $light;
 
     p {
+      color: rgba($text-dark, 0.8);
+      font-size: 18px !important;
       margin-bottom: 0 !important;
+      line-height: 1.7;
     }
   }
 
   pre {
     display: block;
-    padding: 9.5px;
-    margin: 10px 0px 10px;
-    white-space: pre-wrap;
+    padding: 15px 20px !important;
+    margin: 10px 0 30px 0 !important;
+    border-radius: 6px;
   }
 
   code {
     margin-bottom: 0 !important;
     font-size: 100%;
   }
+
+  iframe {
+    display: block;
+    border-radius: 5px;
+    margin-bottom: 30px;
+  }
+}
+
+.accordion-body {
+  color: $black;
+
+  *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.tab-nav-button {
+  border-radius: 6px;
+}
+
+.content .tab-nav-button {
+  background-color: #fff;
+}
+
+[data-tab-item] {
+  padding-top: 10px;
+}
+
+blockquote,
+.notices {
+  border-radius: 4px;
 }
