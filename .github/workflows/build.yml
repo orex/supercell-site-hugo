@@ -15,7 +15,8 @@ jobs:
     - name: 'Building...'
       uses: orex/hugo-deploy@master
       env:
-        HUGO_VERSION: 0.131.0
+        HUGO_VERSION: 0.172.2
+        DART_SASS_VERSION: 1.109.0
         DEPLOY_REPO: orex/orex.github.io
         DEPLOY_BRANCH: master
         DEPLOY_DEST_DIR: supercell

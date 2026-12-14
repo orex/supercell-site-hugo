@@ -14,7 +14,7 @@ card:
 
 ### Compiled binaries
 
-The easiest way to obtain the program is to download compiled binaries for Linux, Mac and Windows platforms. Just download the archive, unpack it and follow the instruction inside. You don't need to install the binaries, therefore you can use it without a root permission. The latest binaries (currently **v2.1.2**) are published on [GitHub Releases](https://github.com/orex/supercell/releases/latest). The previous versions (unsupported) of *supercell* are available in [archive](download/archive).
+The easiest way to obtain the program is to download the compiled binaries for Linux, macOS or Windows. Just download the archive, unpack it and follow the instructions inside. You don't need to install the binaries, so you can use them without root permissions. The latest binaries (currently **v2.1.2**) are published on [GitHub Releases](https://github.com/orex/supercell/releases/latest). Previous (unsupported) versions of supercell are available in the [archive](download/archive).
 
 {{< image-link link="https://github.com/orex/supercell/releases/download/v2.1.2/supercell-linux.tar.gz" img="images/Linux64x64.png" caption="Linux x86_64" >}}
 {{< image-link link="https://github.com/orex/supercell/releases/download/v2.1.2/supercell-linux-arm64.tar.gz" img="images/Linux64x64-ARM.png" caption="Linux ARM64 (Ubuntu)" >}}
@@ -26,7 +26,7 @@ The x86_64 Linux binary targets AVX-capable CPUs (any x86_64 from 2011 onward) a
 
 ### Snap store (Linux)
 
-Another modern option is to install the program via snap. Available both for Intel/AMD and ARM (experimental) architectures.
+Another modern option is to install the program via *snap*. It is available for both Intel/AMD and ARM (experimental) architectures.
 
 <a href="https://snapcraft.io/supercell">
   <img alt="Get it from the Snap Store" src="https://snapcraft.io/static/images/badges/en/snap-store-white.svg" />
@@ -39,12 +39,20 @@ This is available for almost all modern Linux distributions and is as easy as cl
 sudo snap install supercell
 ```
 
-Be careful, *snap* is a very secure way of installing programs. Therefore, you can get a permission error in case of running the program outside your home folder.
+Be careful: *snap* is a very secure way of installing programs, so you can get a permission error if you run the program outside your home folder.
 
-### Repository (ArchLinux)
+### Linux repositories (Debian, Ubuntu, Arch Linux)
 
-Old version of the program (v1.2) is available in ArchLinux [repository](https://aur.archlinux.org/packages/supercell-git).
+The program is also available in the official repositories of Debian and Ubuntu. Install it with *apt*:
+
+```
+sudo apt install supercell
+```
+
+The package is available in Debian testing and unstable and in Ubuntu 26.10 and newer (see the [Debian](https://tracker.debian.org/pkg/supercell) and [Ubuntu](https://launchpad.net/ubuntu/+source/supercell) package pages). Distribution packages may lag behind the latest release; for example, Ubuntu 26.10 ships v2.1.1.
+
+An old version of the program (v1.2) is available for Arch Linux in the [AUR](https://aur.archlinux.org/packages/supercell-git).
 
 ### Source code
 
-You can also compile the program from [source code](https://github.com/orex/supercell/). To do so, you should have knowledge of *git* and *cmake*. Please check github actions file [supercell-cicd.yml](https://github.com/orex/supercell/blob/master/.github/workflows/supercell-cicd.yml) for relevant commands. Please use latest version of OneAPI-tbb for the best performance. Compiling under Linux, OSX and FreeBSD should be relatively easy, but compiling on Windows should be done from scratch.
+You can also compile the program from [source code](https://github.com/orex/supercell/). To do so, you need some knowledge of *git* and *cmake*. Please check the GitHub Actions workflow [supercell-cicd.yml](https://github.com/orex/supercell/blob/master/.github/workflows/supercell-cicd.yml) for the relevant commands. Use the latest version of oneTBB for the best performance. Compiling on Linux, macOS and FreeBSD should be relatively easy, but on Windows the build has to be set up from scratch.

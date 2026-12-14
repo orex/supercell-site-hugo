@@ -1,0 +1,111 @@
+/* Site styles that the godocs v5 theme (Bootstrap 5) no longer provides.
+   Loaded through params.plugins.css in hugo.toml. */
+
+/* Bootstrap 4 utility, removed in Bootstrap 5 */
+.text-justify {
+  text-align: justify !important;
+}
+
+/* Home page banner: background image under a white radial veil (godocs v1) */
+.overlay-bg {
+  position: relative;
+}
+.overlay-bg::before {
+  position: absolute;
+  content: '';
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 1.0), rgba(255, 255, 255, 0.95), rgba(250, 250, 250, 0.75));
+}
+/* Bootstrap 5 columns are no longer position:relative, keep content above the veil */
+.overlay-bg > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Single-language site: hide the theme's language selector (it always renders) */
+#select-language {
+  display: none;
+}
+
+/* layout-1 styles the "copy" button only inside highlighted blocks (.highlight);
+   give plain code blocks the same badge (as layout-2 does) */
+pre {
+  position: relative;
+}
+pre > .copy-to-clipboard {
+  background: #FF0043;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 5px;
+  line-height: 1;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+/* Dark top bar, as on the old site (Bootstrap bg-dark). The theme's CSS is
+   loaded after this file, so selectors start with "header.navigation" to win. */
+header.navigation,
+header.navigation.nav-bg {
+  background-color: #343a40;
+}
+header.navigation .navbar .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+}
+header.navigation .navbar .navbar-nav .nav-link:hover,
+header.navigation .navbar .navbar-nav .nav-link:focus {
+  color: #fff;
+}
+header.navigation .navbar-toggler i {
+  color: #fff;
+}
+
+/* Phones/tablets: the mobile search button is bg-white; make it blend into
+   the dark bar (the desktop search box keeps its white field). */
+header.navigation .search-wrapper.d-lg-none button {
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Phones/tablets: once scrolled, the theme slides the sticky bar up by 50px
+   (top: -50px), leaving a thin dark strip. Keep the whole bar, as the theme
+   already does on the home page (top-0). */
+@media (max-width: 991px) {
+  header.navigation.nav-bg {
+    top: 0;
+  }
+}
+
+/* Code blocks with line numbers (the home-page quickstart) are a table of two
+   <pre>s and the theme adds a copy button to each. Keep only the code's button,
+   at the block's top-right corner as the theme intends. */
+.highlight pre {
+  position: static;
+}
+.highlight td:first-child:not(:last-child) .copy-to-clipboard {
+  display: none;
+}
+
+/* Desktop: the old bar height (62px). The theme pads menu links by 20px and
+   puts a 16px margin above and below the search box, which made it 80-93px. */
+@media (min-width: 992px) {
+  header.navigation .navbar-expand-lg .navbar-nav .nav-link {
+    padding: 10px;
+  }
+  header.navigation form.search-wrapper {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Download buttons (image-link shortcode): show captions as written
+   ("macOS", "x86_64"); the theme's .btn applies text-transform: capitalize. */
+.btn.image-link {
+  text-transform: none;
+}

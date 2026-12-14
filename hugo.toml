@@ -31,57 +31,106 @@ unsafe = true
 [markup.goldmark.parser.attribute]
   block = true
   title = true
-  
+
 ############################# Minify ##############################
 
 [minify]
   [minify.tdewolff]
     [minify.tdewolff.js]
-      noNullishOperator = true      
+      noNullishOperator = true
 
-      
+############################# Modules ##############################
+# godocs-hugo v5 pulls its components from Hugo modules (pinned in go.mod).
+# The modules are vendored into _vendor/ ("hugo mod vendor"), so building
+# the site needs hugo and Dart Sass ("sass" on PATH), but no Go.
+# Not imported on purpose: pwa (service worker), gzip-caching (Apache
+# .htaccess, useless on GitHub Pages), open-remark (third-party widget).
+[module]
+  [module.hugoVersion]
+    min = "0.163.3"
+
+  [[module.imports]]
+    path = "github.com/gohugoio/hugo-mod-bootstrap-scss/v5"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/components/preloader"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/components/cookie-consent"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/components/custom-script"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/components/crisp-chat"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/icons/font-awesome"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/images"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/button"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/collapse"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/notice"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/tabs"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/gallery"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/video"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/table-of-contents"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/shortcodes/youtube-lite"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/baidu-analytics"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/matomo-analytics"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/plausible-analytics"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/counter-analytics"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/google-tag-manager"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/site-verifications"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/seo-tools/basic-seo"
+  [[module.imports]]
+    path = "github.com/gethugothemes/hugo-modules/adsense"
+
 ############################# Plugins ##############################
 
 # CSS Plugins
 [[params.plugins.css]]
-link = "plugins/bootstrap/bootstrap.min.css"
-#[[params.plugins.css]]
-#link = "plugins/search/auto-complete.css"
+link = "plugins/font-awesome/v6/brands.css"
 [[params.plugins.css]]
-link = "plugins/featherlight/featherlight.min.css"
+link = "plugins/font-awesome/v6/regular.css"
 [[params.plugins.css]]
-link = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+link = "plugins/font-awesome/v6/solid.css"
+[[params.plugins.css]]
+link = "plugins/font-awesome/v6/icons.css"
+# site styles (BS4 leftovers used by the custom home page)
+[[params.plugins.css]]
+link = "css/custom.css"
 
 # JS Plugins
 [[params.plugins.js]]
-link = "plugins/jQuery/jquery.min.js"
-[[params.plugins.js]]
-link = "plugins/bootstrap/bootstrap.min.js"
-[[params.plugins.js]]
 link = "plugins/masonry/masonry.min.js"
 [[params.plugins.js]]
-link = "plugins/featherlight/featherlight.min.js"
-#[[params.plugins.js]]
-#link = "plugins/clipboard/clipboard.min.js"
-#[[params.plugins.js]]
-#link = "plugins/search/lunr.min.js"
-#[[params.plugins.js]]
-#link = "plugins/search/fuse.min.js"
-#[[params.plugins.js]]
-#link = "plugins/search/mark.js"
+link = "plugins/webfont/webfont-loader-2.js"
+[[params.plugins.js]]
+link = "plugins/cookie.js"
+[[params.plugins.js]]
+link = "plugins/scrollmenu/scrollmenu.min.js"
 [[params.plugins.js]]
 link = "https://badge.dimensions.ai/badge.js"
-[[params.plugins.js]]
-link = "plugins/cookie-cons/cookie.js"
 
 
 # site variables
 [params.variables]
 # Color Variables
-primary_color = "#FF0043"
+color_primary = "#FF0043"
 text_color = "#333"
-text_color_dark = "#222"
-text_color_light = "#999"
+text_dark = "#222"
+text_light = "#999"
 body_color = "#fff"
 border_color = "#E2E2E2"
 black = "#000"
@@ -89,25 +138,40 @@ white = "#fff"
 light = "#FBFBFB"
 
 # Font Variables
-primary_font = "Roboto:wght@300;400;500;600;700;800"
-primary_font_type = "sans-serif" # [serif/sans-serif]
-secondary_font = ""
-secondary_font_type = "serif" # [serif/sans-serif]
-icon_font = "Font Awesome 5 Free"
+font_primary = "Roboto:wght@300;400;500;600;700;800"
+font_primary_type = "sans-serif" # [serif/sans-serif]
+font_secondary = ""
+font_secondary_type = "serif" # [serif/sans-serif]
+font_icon = "Font Awesome 6 Free"
+font_size = "16px"
 
 #################### default parameters ################################
 [params]
 logo = "images/logo.png"
+logo_width = "144px"
+logo_text = "Supercell"
 favicon = "images/favicon.png"
-# Meta data
-description = "Supercell program for disorder system calculations."
-author = "Kirill Okhotnikov"
+# available options: layout-1, layout-2, layout-3, layout-4
+page_layout = "layout-1"
 # contact form action
 contact_form_action = "#" # contact form works with https://formspree.io
+# table of content on document page (used by layout-2/3/4)
+table_of_content = true
+# "Theme by GetHugoThemes" in the footer
+theme_copyright = false
+
+# Meta data (OpenGraph / Twitter Card / description / author)
+[params.metadata]
+description = "Supercell program for calculations of disordered systems."
+author = "Kirill Okhotnikov"
+image = "images/supercell-bg.jpg"
 
 # Preloader
+# Keep disabled: godocs v5 ships no script that hides it (its own
+# preloader.html overrides the module one that had it), so enabling it
+# leaves a white screen over every page.
 [params.preloader]
-enable = true
+enable = false
 preloader = "" # use jpg, png, svg or gif format.
 
 # Navigation button
@@ -126,7 +190,7 @@ enable = true
 expire_days = 30
 content = "This site uses cookies. By continuing to use this website, you agree to their use."
 button = "I Accept"
-  
+
 ############################# social site ########################
 [[params.social]]
 title = "github"
@@ -146,9 +210,11 @@ link = "https://orcid.org/0000-0003-2029-9057"
 
 ################################### English language #####################################
 [Languages.en]
-languageName = "En"
-languageCode = "en-us"
+label = "En"
+locale = "en-us"
 weight = 1
+
+[Languages.en.params]
 # copyright
 copyright = "Supercell by Kirill Okhotnikov"
 
@@ -168,7 +234,7 @@ url = "/docs"
 weight = 1
 
 [[Languages.en.menu.main]]
-name = "Github"
+name = "GitHub"
 pre = "<i class='fab fa-github'></i>"
 url = "https://github.com/orex/supercell"
 weight = 4
@@ -185,7 +251,7 @@ url = "mailto:kirill.okhotnikov@gmail.com"
 weight = 2
 
 [[Languages.en.menu.footer]]
-name = "Github"
+name = "GitHub"
 url = "https://github.com/orex/"
 weight = 3
 

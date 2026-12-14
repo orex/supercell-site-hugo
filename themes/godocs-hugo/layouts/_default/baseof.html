@@ -1,5 +1,6 @@
+{{$layout := site.Params.page_layout | default "layout-1"  }}
 <!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
+<html lang="{{ with site.Language.Locale }}{{ . }}{{ else }}en-US{{ end }}">
 <head>
 	{{- partial "head.html" . -}}
 	{{- partialCached "style.html" . -}}
@@ -7,7 +8,7 @@
 
 <body>
 	{{- partialCached "preloader.html" . -}}
-	{{- partial "header.html" . -}}
+	{{- partial  (print $layout "/header.html") . -}}
 	{{- block "main" . }}{{- end }}
 	{{- partialCached "footer.html" . -}}
 	{{- partialCached "script.html" . -}}
